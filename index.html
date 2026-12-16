@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maru Oy — Maahanmuuttajien rekrytointi ja uraohjaus</title>
+<meta name="description" content="Maru Oy auttaa maahanmuuttajia löytämään koulutustaan vastaavan työn ja yrityksiä vastaanottamaan kansainvälistä työvoimaa.">
+<style>
+  :root {
+    --primary: #2c5f8a;
+    --primary-dark: #1d4260;
+    --accent: #d9932f;
+    --bg: #f7f9fb;
+    --card: #ffffff;
+    --border: #d8e1ea;
+    --text: #22303c;
+    --muted: #5b6b7a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+  }
+  header.hero {
+    background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+    color: #fff;
+    padding: 48px 24px 56px;
+    text-align: center;
+  }
+  .logo { width: 96px; height: 96px; margin-bottom: 12px; }
+  .brand { font-size: 2rem; font-weight: 700; letter-spacing: 0.02em; }
+  .brand .oy { color: var(--accent); }
+  .tagline { margin-top: 6px; font-size: 1.05rem; opacity: 0.92; max-width: 640px; margin-left: auto; margin-right: auto; }
+  .site-note { margin-top: 10px; font-size: 0.9rem; opacity: 0.75; }
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: var(--card); border-bottom: 1px solid var(--border);
+    display: flex; justify-content: center; flex-wrap: wrap; gap: 4px;
+    padding: 8px 12px;
+  }
+  nav a {
+    color: var(--primary); text-decoration: none; font-weight: 600;
+    font-size: 0.92rem; padding: 6px 14px; border-radius: 20px;
+  }
+  nav a:hover { background: #e8f0f7; }
+  main { max-width: 900px; margin: 0 auto; padding: 32px 20px 64px; }
+  section { margin-bottom: 48px; }
+  h2 {
+    color: var(--primary-dark); font-size: 1.45rem;
+    border-bottom: 3px solid var(--accent); display: inline-block;
+    padding-bottom: 4px; margin-bottom: 18px;
+  }
+  h3 { color: var(--primary); margin: 20px 0 8px; font-size: 1.08rem; }
+  p { margin-bottom: 12px; }
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 10px; padding: 20px 22px; margin-bottom: 18px;
+    box-shadow: 0 1px 3px rgba(29, 66, 96, 0.06);
+  }
+  table { border-collapse: collapse; width: 100%; font-size: 0.9rem; margin: 12px 0; }
+  th { background: var(--primary); color: #fff; text-align: left; padding: 8px 10px; }
+  td { border: 1px solid var(--border); padding: 8px 10px; vertical-align: top; background: #fff; }
+  tr:nth-child(even) td { background: #f2f6fa; }
+  .note { background: #fdf3e3; border-left: 5px solid var(--accent); padding: 12px 16px; border-radius: 0 8px 8px 0; margin: 14px 0; font-size: 0.95rem; }
+  .warning { background: #fbeaea; border-left: 5px solid #b23a3a; padding: 12px 16px; border-radius: 0 8px 8px 0; margin: 14px 0; font-size: 0.95rem; }
+  ol, ul { padding-left: 22px; margin-bottom: 12px; }
+  li { margin-bottom: 6px; }
+  .steps { counter-reset: step; list-style: none; padding-left: 0; }
+  .steps li {
+    position: relative; padding: 10px 14px 10px 52px; margin-bottom: 10px;
+    background: var(--card); border: 1px solid var(--border); border-radius: 8px;
+  }
+  .steps li::before {
+    counter-increment: step; content: counter(step);
+    position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
+    width: 28px; height: 28px; border-radius: 50%;
+    background: var(--primary); color: #fff; font-weight: 700;
+    display: flex; align-items: center; justify-content: center; font-size: 0.9rem;
+  }
+  .flow { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 20px 0; }
+  .flow .step-box {
+    background: var(--card); border: 2px solid var(--primary); border-radius: 10px;
+    padding: 14px 16px; width: 200px; text-align: center; font-size: 0.9rem;
+  }
+  .flow .step-box strong { display: block; color: var(--primary-dark); margin-bottom: 4px; }
+  .flow .arrow { align-self: center; color: var(--accent); font-size: 1.4rem; font-weight: 700; }
+  .placeholder { color: var(--muted); font-style: italic; font-size: 0.95rem; }
+  footer {
+    text-align: center; padding: 24px; font-size: 0.85rem; color: var(--muted);
+    border-top: 1px solid var(--border); background: var(--card);
+  }
+  footer a { color: var(--primary); }
+  @media (max-width: 640px) {
+    .flow .step-box { width: 100%; }
+    .flow .arrow { transform: rotate(90deg); }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <svg class="logo" viewBox="0 0 100 100" role="img" aria-label="Maru Oy:n logo">
+    <circle cx="50" cy="50" r="48" fill="#ffffff"/>
+    <path d="M20 72 V40 L38 58 L50 38 L62 58 L80 40 V72" fill="none" stroke="#2c5f8a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="50" cy="24" r="7" fill="#d9932f"/>
+  </svg>
+  <div class="brand">Maru <span class="oy">Oy</span></div>
+  <p class="tagline">Autamme maahanmuuttajia löytämään koulutustaan vastaavan työn —
+  ja yrityksiä vastaanottamaan kansainvälistä työvoimaa onnistuneesti.</p>
+  <p class="site-note">maru.fi · työnimi</p>
+</header>
+
+<nav>
+  <a href="#perustamissuunnitelma">Perustamissuunnitelma</a>
+  <a href="#miten-se-toimii">Miten se toimii</a>
+  <a href="#rahoitus">Rahoitus</a>
+  <a href="#askeleet">Seuraavat askeleet</a>
+  <a href="#ajankohtaista">Ajankohtaista</a>
+</nav>
+
+<main>
+
+<section id="perustamissuunnitelma">
+  <h2>Perustamissuunnitelma</h2>
+
+  <div class="card">
+    <h3>Yritysmuoto</h3>
+    <p>Suositus: <strong>osakeyhtiö (Oy)</strong>. Kaksi perustajaa, ulkopuolista rahoitusta
+    ja julkisia hankintasopimuksia haetaan — osakeyhtiö on ainoa muoto, jossa julkiset
+    rahoittajat ja hankinta-asiakkaat toimivat mutkitta, ja henkilökohtainen vastuu jää
+    osakkeiden määrään.</p>
+    <table>
+      <tr><th></th><th>Osakeyhtiö</th><th>Toiminimi</th><th>Kommandiittiyhtiö</th></tr>
+      <tr><td><strong>Vastuu</strong></td><td>Osakepääomaan</td><td>Rajaton henkilökohtainen</td><td>Kumppani rajaton, äänetön osakas rajoitettu</td></tr>
+      <tr><td><strong>Verotus</strong></td><td>Yhteisövero 20 % + palkat/osinko</td><td>Tuloveroasteikko suoraan</td><td>Yhteisövero, jakosäännöt monimutkaiset</td></tr>
+      <tr><td><strong>Perustamiskustannus</strong></td><td>n. 300–500 €</td><td>n. 60–100 €</td><td>n. 500 €</td></tr>
+      <tr><td><strong>Julkinen rahoitus &amp; hankinnat</strong></td><td>Sujuvaa</td><td>Heikompi</td><td>Harvinainen</td></tr>
+      <tr><td><strong>Kaksi omistajaa</strong></td><td>Osakassopimuksella selkeä</td><td>Riskialtis</td><td>Mahdollinen mutta kömpelö</td></tr>
+    </table>
+    <div class="note"><strong>Huomio:</strong> alusta asti kannattaa tehdä osakassopimus,
+    jossa sovitaan osakkeiden jakautumisesta, päätöksenteosta, työpanoksesta ja
+    eroamissäännöistä. Tämä on kaksiperustajaisen yrityksen yleisin kaatumissyy.</div>
+  </div>
+
+  <div class="card">
+    <h3>Maksajat ja asiakassegmentit</h3>
+    <table>
+      <tr><th>Segmentti</th><th>Mitä ostaa</th><th>Maksuhalukkuus</th><th>Sopimusmalli</th></tr>
+      <tr><td><strong>Työllisyysalueet</strong><br>(45 kunnallista aluetta vuodesta 2025)</td>
+          <td>Työllistymisvalmennus, työnhakuvalmennus</td>
+          <td>Hyvä, kilpailutettu ja tulospohjainen</td>
+          <td>Hankintasopimus, usein tuloksesta maksettava</td></tr>
+      <tr><td><strong>Työnantajayritykset</strong></td>
+          <td>Kielitietoisuuskoulutus, rekrytointipalvelu, perehdytys</td>
+          <td>Kohtalainen–hyvä</td>
+          <td>Toimeksianto / välityspalkkio / koulutuslaskutus</td></tr>
+      <tr><td><strong>Ammattioppilaitokset ja aikuisopistot</strong></td>
+          <td>Työelämäyhteistyö, harjoittelupaikkavälitys</td>
+          <td>Vähäinen suora ostokyky</td>
+          <td>Yhteistyösopimus, yhteishankkeet</td></tr>
+      <tr><td><strong>Maahanmuuttajat itse</strong></td>
+          <td>Uraohjaus, CV-valmennus</td>
+          <td>Heikko — julkinen tuki korvaa usein</td>
+          <td>Palveluseteli / julkinen rahoitus</td></tr>
+    </table>
+    <div class="warning"><strong>Kriittinen havainto:</strong> loppukäyttäjä on lähes aina
+    maksuton, joten liiketoiminta elää julkisista hankinnoista, työnantajista tai
+    projektirahoituksesta. Rekrytointivälitys ja koulutus ovat eri rahoituslogiikoita —
+    ne kannattaa eriyttää hinnoittelussa heti alusta.</div>
+  </div>
+</section>
+
+<section id="miten-se-toimii">
+  <h2>Miten se toimii</h2>
+  <div class="card">
+    <p>Maru Oy:n ydinmalli yhdistää uraohjauksen, kotoutumisen ja kielen oppimisen
+    suoraan työelämään. Tavoitteena on, että Suomessa koulutuksensa suorittanut
+    maahanmuuttaja päätyy omalle alalleen — ei alipalkattuun työhön.</p>
+    <div class="flow">
+      <div class="step-box"><strong>1. Asiakkuus</strong>Maahanmuuttaja tulee Marun uraohjaukseen</div>
+      <div class="arrow">→</div>
+      <div class="step-box"><strong>2. Kotoutuminen &amp; kieli</strong>Kotouttamis- ja kielikoulutuskautta tukeva ohjaus</div>
+      <div class="arrow">→</div>
+      <div class="step-box"><strong>3. Yritysyhteistyö</strong>Suora yhteys toimialan työnantajiin, kielitietoisuuskoulutus</div>
+      <div class="arrow">→</div>
+      <div class="step-box"><strong>4. Työpaikka</strong>Rekrytointi ja perehdytys omalle alalle</div>
+      <div class="arrow">→</div>
+      <div class="step-box"><strong>5. Jatko</strong>Työnhakutuki ja jatkokoulutuksen suunnittelu</div>
+    </div>
+    <h3>Palvelut</h3>
+    <ul>
+      <li><strong>Uraohjaus ja työnhakutuki</strong> maahanmuuttajille (CV, hakemukset, haastattelut, jatkokoulutus)</li>
+      <li><strong>Kielitietoisuuskoulutus</strong> työnantajayrityksille, jotta kansainvälisen työvoiman vastaanotto sujuu</li>
+      <li><strong>Rekrytointivälitys</strong> suoraan asiakkaan toimialan yrityksiin</li>
+      <li><strong>Yhteistyö oppilaitosten kanssa</strong> (ammattioppilaitokset, aikuisopistot): harjoittelupaikat ja yhteiset hankkeet</li>
+    </ul>
+  </div>
+</section>
+
+<section id="rahoitus">
+  <h2>Rahoitusmahdollisuudet</h2>
+  <div class="card">
+    <table>
+      <tr><th>Rahoittaja</th><th>Ohjelma</th><th>Kenelle</th><th>Vaihe</th></tr>
+      <tr><td>ELY-keskukset / rakennerahastot</td>
+          <td>ESR+ (2021–2027), esim. "Vaikeasti työllistyvien tukeminen" (rakennerahastot.fi)</td>
+          <td>Yritykset, yhdistykset, oppilaitokset</td>
+          <td>⚠️ Ohjelmakausi päättyy 2027 — hakuja enää rajallisesti</td></tr>
+      <tr><td>Kotoutumisrahasto</td>
+          <td>AMIF (Suomen osuus 67,9 M€ 2021–2027; kotoutuminen.fi/hankerahoitus)</td>
+          <td>Kotoutumista edistävät hankkeet</td>
+          <td>Hanketyyppinen</td></tr>
+      <tr><td>Opetushallitus</td>
+          <td>Erasmus+ aikuiskoulutus (KA122-ADU, KA210/KA220-ADU, KA120-ADU)</td>
+          <td>Myös aikuiskoulutusta tarjoavat yritykset; hakuaika 2×/vuosi</td>
+          <td>Kielitietoisuuskoulutuksen kehittämiseen</td></tr>
+      <tr><td>Alueelliset liitot (esim. Uudenmaan liitto)</td>
+          <td>ESR+/EAKR-teemahaut</td>
+          <td>Työllistymistä tukevat hankekokonaisuudet</td>
+          <td>Seuraa alueittain</td></tr>
+      <tr><td>Business Finland / ELY</td>
+          <td>Käynnistys- ja kasvurahoitus, startupsertifikaatti</td>
+          <td>Oy-muotoinen alkava yritys</td>
+          <td>Yrityksen käynnistysvaihe</td></tr>
+      <tr><td>Säätiöt (esim. Koneen Säätiö)</td>
+          <td>Apurahat sosiaalialan hankkeille</td>
+          <td>Usein yhdistyksille — tarkista hakijaehto</td>
+          <td>Apurahaluonteinen</td></tr>
+    </table>
+    <div class="warning"><strong>Tärkeä rajaus:</strong> EU-rakennerahastot ja Erasmus+
+    rahoittavat kehittämishankkeita, eivät kaupallista toimintaa sellaisenaan. Apurahoilla
+    rakennetaan palvelumalli ja verkostot — palkat ja kasvu tulevat asiakasmaksuista tai
+    julkisista hankinnoista.</div>
+  </div>
+</section>
+
+<section id="askeleet">
+  <h2>Seuraavat askeleet</h2>
+  <div class="card">
+    <ol class="steps">
+      <li>Perustakaa osakeyhtiö ja kirjoittakaa osakassopimus.</li>
+      <li>Kartottakaa paikallisen työllisyysalueen hankintasuunnitelma.</li>
+      <li>Rajatkaa ydintuote: aloittakaa yhdestä selkeästä palvelusta.</li>
+      <li>Rakentakaa 2–3 pilottiasiakasta referensseiksi.</li>
+      <li>Seuratkaa rakennerahastot.fi:n avoimia hakuja ja AMIF-hakua viipymättä.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="ajankohtaista">
+  <h2>Ajankohtaista ja lisättävät aiheet</h2>
+  <div class="card">
+    <p class="placeholder">Tähän osioon lisätään pikkuhiljaa uutisia, hakuilmoituksia,
+    kumppanuudet ja muita ajankohtaisia aiheita. Ehdotuksia tulevaa sisältöä varten:</p>
+    <ul>
+      <li>Avoimet rahoitushaut ja niiden määräajat</li>
+      <li>Kumppanuudet oppilaitosten ja työnantajien kanssa</li>
+      <li>Palveluiden hinnoittelu ja toimeksiannot</li>
+      <li>Yhteystiedot ja tiimin esittely</li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <strong>Maru Oy</strong> (työnimi) · <a href="https://maru.fi">maru.fi</a><br>
+  Maahanmuuttajien rekrytointi, uraohjaus ja kielitietoisuuskoulutus<br>
+  Rahoitustiedot pohjautuvat vuoden 2025 hakukierreettään — varmista ajankohtaiset hakuajat
+  osoitteista <a href="https://rakennerahastot.fi">rakennerahastot.fi</a> ja
+  <a href="https://www.oph.fi/fi/rahoitushaut">oph.fi/rahoitushaut</a>.
+</footer>
+
+</body>
+</html>
